@@ -33,3 +33,20 @@ The seed stores an opaque development API token in `.local-data/api-token`, mode
 
 ```mermaid
 flowchart LR
+  A[Typed operation and schema registry] --> B[Runtime request / response validation]
+  A --> C[Generated OpenAPI 3.1]
+  A --> D[Generated Markdown API catalog]
+  A --> E[Executable contract tests]
+  C --> F[Parser + committed-artifact drift check]
+  D --> F
+```
+
+The reference API intentionally has three operations: health, list work items and create a work item. Its small size makes the contract inspectable. Read-only documentation metadata routes are explicitly separate from this business API catalog.
+
+## Verification
+
+- **Four contract/seed/storage cases** and **six adversarial security cases**.
+- OpenAPI parser validation plus exact committed-artifact comparison.
+- Authentication, hostile origins, oversized/malformed JSON, prototype keys and injected ownership are tested.
+- A separate clean-directory onboarding run records its real elapsed time and cache conditions in [the evidence record](docs/TEST_EVIDENCE.md). No ancestor workspace dependencies, prebuilt web export or preseeded data are allowed in that run.
+
