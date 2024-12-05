@@ -50,3 +50,21 @@ The reference API intentionally has three operations: health, list work items an
 - Authentication, hostile origins, oversized/malformed JSON, prototype keys and injected ownership are tested.
 - A separate clean-directory onboarding run records its real elapsed time and cache conditions in [the evidence record](docs/TEST_EVIDENCE.md). No ancestor workspace dependencies, prebuilt web export or preseeded data are allowed in that run.
 
+The ten-minute acceptance claim is scoped to the recorded **scripted local-host run**. It is not a fresh-human onboarding study, uncached-network promise or executed Docker benchmark.
+
+## Container path
+
+```sh
+export HANDOVER_API_TOKEN="$(openssl rand -hex 32)"
+docker compose up --build
+```
+
+Docker/Compose and OpenSSL are additional prerequisites for this path. The supplied image runs contract/security checks before building, seeds a writable named data volume and starts as a non-root user. **Docker is not available in the verification sandbox; container boot and timing remain unverified.**
+
+## Design boundaries
+
+The reference application uses an opaque development token and single-process JSON storage. It is not a production identity system, distributed database, multi-tenant platform or general-purpose framework generator. TLS, token lifecycle, rate limiting, backups, retention and independent deployment/security review remain explicit gates. [Threat model](docs/THREAT_MODEL.md).
+
+## Project context
+
+Part of my retrospective Engineering Progression portfolio. The December 2024 position is a curriculum label, not a claim of contemporaneous development. Planned **public** personal repository `SamDivin/handoverkit`; publication awaits authentication. CI definitions are supplied, not advertised as remotely successful. No production adoption or license grant is invented.
