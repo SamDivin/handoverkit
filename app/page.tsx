@@ -208,3 +208,74 @@ export default function Page() {
               </p>
               <p>
                 This is a scripted local-host run, not a fresh human onboarding
+                study or Docker benchmark. Those acceptance boundaries remain
+                explicit.
+              </p>
+              {ready?.report && (
+                <Download
+                  value={ready.report}
+                  name="handover-clean-onboarding.json"
+                  label="Export timing evidence"
+                />
+              )}
+            </section>
+          </div>
+          <section className="card" id="documents">
+            <div className="card-head">
+              <div>
+                <p className="eyebrow">THE ENGINEERING RECORD</p>
+                <h2>
+                  Nothing important
+                  <br />
+                  lives only in someone's head.
+                </h2>
+              </div>
+              {schema && (
+                <Download
+                  value={schema}
+                  name="handoverkit-openapi.json"
+                  label="Export OpenAPI"
+                />
+              )}
+            </div>
+            <div
+              className="tabs"
+              role="tablist"
+              aria-label="Engineering documents"
+            >
+              {pages.map(([key, label]) => (
+                <button
+                  key={key}
+                  role="tab"
+                  aria-selected={tab === key}
+                  aria-controls="document-panel"
+                  onClick={() => setTab(key)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <pre
+              id="document-panel"
+              role="tabpanel"
+              aria-label={pages.find((p) => p[0] === tab)?.[1]}
+              className="doc-view"
+            >
+              {doc}
+            </pre>
+            <p className="section-note">
+              The API catalog and OpenAPI 3.1 schema are generated from the same
+              definitions used to validate live requests and responses. CI
+              checks committed artifacts for drift. CI definitions are supplied;
+              remote workflow success is not claimed.
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <span>HANDOVERKIT / SAM DIVIN</span>
+        <span>Make the decisions inspectable. Make the setup repeatable.</span>
+      </footer>
+    </>
+  );
+}
