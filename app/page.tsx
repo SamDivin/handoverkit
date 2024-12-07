@@ -138,3 +138,73 @@ export default function Page() {
               <div className="code">npm run onboard</div>
               <p className="section-note">
                 Installs locked dependencies, checks types/generated docs, runs
+                unit/security tests, builds the web export, seeds fixtures and
+                probes a real bound HTTP server.
+              </p>
+              <button
+                className="primary"
+                onClick={() => {
+                  void navigator.clipboard
+                    .writeText("npm run onboard")
+                    .then(() => setNotice("Onboarding command copied."))
+                    .catch(() =>
+                      setNotice(
+                        "Run npm run onboard from the repository root.",
+                      ),
+                    );
+                }}
+              >
+                Copy onboarding command ↗
+              </button>
+              <p className="section-note">
+                Requires Node 22 recommended, npm and network access to package
+                registries. No database credentials or external API account
+                required for the reference fixture.
+              </p>
+            </section>
+            <section className="card">
+              <p className="eyebrow">TRY THE RUNNING CONTRACT</p>
+              <h3>Documentation, with a pulse.</h3>
+              <div className="code">GET /api/health</div>
+              <button
+                className="primary"
+                onClick={() => {
+                  void fetch("/apps/handoverkit/api/health")
+                    .then(async (r) => {
+                      const value = await r.json();
+                      setHealth(
+                        JSON.stringify({ status: r.status, ...value }, null, 2),
+                      );
+                    })
+                    .catch(() => setHealth("Request failed"));
+                }}
+              >
+                Check the live reference API ↗
+              </button>
+              {health && (
+                <pre className="doc-view" role="status">
+                  {health}
+                </pre>
+              )}
+              <p className="section-note">
+                Protected reference routes use an opaque development bearer
+                token generated locally by the seed command. No secret is
+                exposed in this page or the downloadable API specification.
+              </p>
+            </section>
+            <section className="card evidence">
+              <p className="eyebrow">A MEASUREMENT, NOT A PROMISE</p>
+              <h3>
+                What “under ten minutes”
+                <br />
+                means here.
+              </h3>
+              <p>
+                {ready?.report
+                  ? "The clean-directory script passed in " +
+                    Math.round(ready.report.elapsed_seconds) +
+                    " seconds. It used no ancestor node_modules or prebuilt export. Package registry/cache conditions are recorded in the evidence."
+                  : "A clean-directory timing run has not yet been recorded."}
+              </p>
+              <p>
+                This is a scripted local-host run, not a fresh human onboarding
