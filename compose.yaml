@@ -5,3 +5,6 @@ services:
     environment:
       HANDOVER_API_TOKEN: ${HANDOVER_API_TOKEN:?Set a random 32-byte token first}
     volumes: ["handover-data:/app/.local-data"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4036/apps/handoverkit/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
