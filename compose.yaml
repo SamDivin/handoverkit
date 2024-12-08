@@ -1,3 +1,7 @@
 services:
   app:
     build: .
+    ports: ["4036:4036"]
+    environment:
+      HANDOVER_API_TOKEN: ${HANDOVER_API_TOKEN:?Set a random 32-byte token first}
+    volumes: ["handover-data:/app/.local-data"]
