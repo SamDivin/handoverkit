@@ -18,3 +18,10 @@
 | Documentation drift | Shared runtime/schema registry | Parser and artifact equality checks |
 | Missing initial state | Idempotent explicit seed | Token/seed repeatability test and HTTP smoke |
 
+## Explicit non-goals
+
+No user provisioning, multi-tenant isolation, token revocation/rotation UI, distributed storage, hostile-owner protection, rate-limit/DoS hardening beyond payload limits, production backup/restore or independent penetration test. The reference store is single-process, not a concurrent multi-replica data service. The local opaque token is a development credential, not an enterprise identity system.
+
+## Reusable review checklist
+
+For a real deployment, document actors/assets, trust boundaries, abuse cases, data retention, authentication/authorization, key management, dependency updates, incident response, audit retention and backup restoration. For each claim attach a test or an explicit unverified gate; do not turn this checklist into a certification badge.
