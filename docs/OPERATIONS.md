@@ -28,3 +28,14 @@ The token is in `.local-data/api-token` (0600), not printed. `npm run smoke` rea
 A separate timed source-copy run installs its own node_modules in disk-backed `/var/tmp`, with no ancestor workspace dependencies, prebuilt export or preseeded data. It invokes the same README command and records elapsed seconds, steps, cache conditions and result in `docs/evidence/clean-onboarding.json`. This is a scripted warm-package-cache local-host result, not a study with a fresh human engineer, an uncached network guarantee or a container test. The under-ten-minute claim is scoped accordingly.
 
 ## Container path — not executed here
+
+```sh
+export HANDOVER_API_TOKEN="$(openssl rand -hex 32)"
+docker compose up --build
+```
+
+Docker/Compose and OpenSSL are additional prerequisites for this path. The image verifies contracts/tests before building, seeds a writable named data volume and runs as non-root. No Docker daemon is available in the verification sandbox, so container boot, readiness and its ten-minute path remain unverified. Do not confuse supplied manifests with executed evidence.
+
+## Deployment gates
+
+In production mode HANDOVER_API_TOKEN must be explicitly configured. The API is an instructional reference, not a production IdP/storage platform. Review TLS, token lifecycle/secrets, runtime permissions, reverse-proxy trust, rate limiting, logging redaction, file backup/restore, retention and independent security/load review. Supplied remote CI workflows are not proof they have run. See the threat model and security-reporting policy.
