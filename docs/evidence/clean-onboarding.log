@@ -38,3 +38,23 @@ OpenAPI 3.1 validated; generated contracts match source.
 [1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/var/tmp/handover-clean-r2dlqoib/handoverkit[39m
 
  [32m✓[39m tests/security.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 110[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 11:00:05
+[2m   Duration [22m 523ms[2m (transform 109ms, setup 0ms, import 270ms, tests 110ms, environment 0ms)[22m
+
+
+> handoverkit@1.0.0 build
+> next build --webpack && node scripts/export.mjs
+
+▲ Next.js 16.5.0 (webpack)
+✓ Running next.config.mjs took 28ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 7.0s
+  Running TypeScript ...
+  Finished TypeScript in 4.5s ...
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/3) ...
+✓ Generating static pages using 1 worker (3/3) in 295ms
