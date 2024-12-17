@@ -1,0 +1,20 @@
+
+> handoverkit@1.0.0 onboard
+> bash scripts/onboard.sh
+
+
+added 210 packages, and audited 211 packages in 9s
+
+found 0 vulnerabilities
+
+> handoverkit@1.0.0 typecheck
+> tsc --noEmit
+
+
+> handoverkit@1.0.0 docs:check
+> tsx scripts/generate-api.ts --check
+
+OpenAPI 3.1 validated; generated contracts match source.
+
+> handoverkit@1.0.0 test
+> vitest run --maxWorkers=1
