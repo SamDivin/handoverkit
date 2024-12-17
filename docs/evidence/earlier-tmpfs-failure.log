@@ -1,0 +1,5 @@
+
+> handoverkit@1.0.0 onboard
+> bash scripts/onboard.sh
+
+scripts/onboard.sh: line 5: 42127 Killed                  npm ci --no-fund
