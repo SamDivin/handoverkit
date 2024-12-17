@@ -1,0 +1,28 @@
+{
+  "source_sha256": "7a426a66c8c2c00f733cff2e3ffb7bbbf64f26ca1e90f38caa22293610a401b0",
+  "source_fingerprint_scope": "src, app, scripts, package/lock/config/README files in the copied source before install",
+  "command": "npm run onboard",
+  "pass": true,
+  "elapsed_seconds": 38.747,
+  "under_600_seconds": true,
+  "source_copy": "isolated disk-backed /var/tmp source copy, not an existing workspace tree",
+  "ancestor_node_modules": false,
+  "prebuilt_export": false,
+  "preseeded_data": false,
+  "dependency_install": "npm ci from repository package-lock.json",
+  "package_cache": "warm npm package cache permitted; registry access available",
+  "steps": [
+    "npm ci",
+    "typecheck",
+    "OpenAPI parser and generated-doc drift check",
+    "all tests",
+    "security tests",
+    "Next production build",
+    "idempotent seed",
+    "bound HTTP authenticated seed/schema/web smoke"
+  ],
+  "earlier_attempt": "/tmp tmpfs installation was OOM-killed; corrected run uses disk-backed /var/tmp. Failure log retained separately.",
+  "containers": "NOT_EXECUTED",
+  "fresh_human_study": "NOT_EXECUTED",
+  "note": "Scripted host onboarding result only; cache/network/hardware conditions affect timing."
+}
