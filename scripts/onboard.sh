@@ -7,3 +7,6 @@ npm run typecheck
 npm run docs:check
 npm test
 npm run test:security
+npm run build
+npm run seed
+npm run smoke
