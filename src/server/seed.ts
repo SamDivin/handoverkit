@@ -7,3 +7,13 @@ export const root = path.resolve(
   "../..",
 );
 export function seed(
+  dir = process.env.DATA_DIR ?? path.join(root, ".local-data"),
+) {
+  fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const tokenFile = path.join(dir, "api-token"),
+    itemsFile = path.join(dir, "work-items.json");
+  if (!fs.existsSync(tokenFile))
+    fs.writeFileSync(tokenFile, crypto.randomBytes(32).toString("hex"), {
+      mode: 0o600,
+    });
+  if (!fs.existsSync(itemsFile))
