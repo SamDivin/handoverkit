@@ -7,3 +7,7 @@ host.use("/apps/handoverkit", service.app);
 const server = host.listen(Number(process.env.PORT ?? 4036), "0.0.0.0", () =>
   console.log("handoverkit listening"),
 );
+process.once("SIGTERM", () => {
+  server.close();
+  void service.dispose();
+});
