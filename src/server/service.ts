@@ -29,3 +29,18 @@ export async function createService() {
   app.get("/api/openapi.json", (_q, r) => r.json(openapi()));
   app.get("/api/readiness", (_q, r) => {
     const f = path.join(root, "docs/evidence/clean-onboarding.json");
+    r.json({
+      report: fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null,
+      containerExecution: "not verified",
+      scope:
+        "Measured clean-directory scripted run, not a fresh human or Docker measurement",
+    });
+  });
+  const documents: Record<string, string> = {
+    catalog: "API_CATALOG.md",
+    threat: "THREAT_MODEL.md",
+    adr: "ADR-001-executable-contracts.md",
+    runbook: "OPERATIONS.md",
+  };
+  app.get("/api/documents/:key", (q, r) => {
+    const f = Object.hasOwn(documents, q.params.key)
