@@ -4,3 +4,6 @@ const service = await createService();
 const host = express();
 host.get("/", (_q, r) => r.redirect("/apps/handoverkit/"));
 host.use("/apps/handoverkit", service.app);
+const server = host.listen(Number(process.env.PORT ?? 4036), "0.0.0.0", () =>
+  console.log("handoverkit listening"),
+);
