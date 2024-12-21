@@ -67,3 +67,27 @@ export function referenceApi(
           createdAt: new Date().toISOString(),
         });
         store.items.push(value);
+        store.save();
+        r.status(201).json(value);
+        return;
+      }
+      r.json(
+        c.response.parse(
+          c.path === "/api/health"
+            ? { service: "handoverkit", status: "ok" }
+            : { items: store.items },
+        ),
+      );
+    });
+  app.use((e: any, _q: Request, r: Response, _n: NextFunction) =>
+    r
+      .status(e.type === "entity.too.large" ? 413 : 400)
+      .json({
+        error:
+          e.type === "entity.too.large"
+            ? "PAYLOAD_TOO_LARGE"
+            : "INVALID_REQUEST",
+      }),
+  );
+  return app;
+}
