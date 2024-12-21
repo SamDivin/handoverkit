@@ -17,3 +17,12 @@ export function seed(
       mode: 0o600,
     });
   if (!fs.existsSync(itemsFile))
+    fs.writeFileSync(
+      itemsFile,
+      JSON.stringify(
+        [
+          {
+            id: "2169a80a-b03a-437f-b056-4d67367d3b02",
+            title: "Review the first architectural decision",
+            status: "OPEN",
+            owner: "sam",
