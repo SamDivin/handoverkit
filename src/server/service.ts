@@ -44,3 +44,19 @@ export async function createService() {
   };
   app.get("/api/documents/:key", (q, r) => {
     const f = Object.hasOwn(documents, q.params.key)
+      ? documents[q.params.key]
+      : undefined;
+    if (!f) {
+      r.status(404).json({ error: "DOCUMENT_NOT_FOUND" });
+      return;
+    }
+    const file = path.join(root, "docs", f);
+    if (!fs.existsSync(file)) {
+      r.status(404).json({ error: "DOCUMENT_NOT_BUILT" });
+      return;
+    }
+    r.type("text/plain").send(fs.readFileSync(file, "utf8"));
+  });
+  mountStatic(app, root);
+  return { app, dispose: async () => {} };
+}
