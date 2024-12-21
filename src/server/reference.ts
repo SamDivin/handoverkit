@@ -44,3 +44,26 @@ export function referenceApi(
           origin &&
           origin !==
             (q.get("x-forwarded-proto") ?? q.protocol) + "://" + q.get("host")
+        ) {
+          r.status(403).json({ error: "ORIGIN_REJECTED" });
+          return;
+        }
+      }
+      if (c.method === "post") {
+        if (unsafe(q.body)) {
+          r.status(400).json({ error: "UNSAFE_OBJECT" });
+          return;
+        }
+        const parsed = c.request.safeParse(q.body);
+        if (!parsed.success) {
+          r.status(400).json({ error: "VALIDATION_ERROR" });
+          return;
+        }
+        const value = c.response.parse({
+          id: crypto.randomUUID(),
+          title: parsed.data.title,
+          status: "OPEN",
+          owner: "sam",
+          createdAt: new Date().toISOString(),
+        });
+        store.items.push(value);
