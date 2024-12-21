@@ -26,3 +26,13 @@ export function seed(
             title: "Review the first architectural decision",
             status: "OPEN",
             owner: "sam",
+            createdAt: "2024-12-01T08:00:00.000Z",
+          },
+        ],
+        null,
+        2,
+      ),
+      { mode: 0o600 },
+    );
+  return { dir, tokenFile, itemsFile };
+}
