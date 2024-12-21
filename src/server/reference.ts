@@ -21,3 +21,26 @@ export function referenceApi(
         v &&
           typeof v === "object" &&
           Object.keys(v).some(
+            (k) =>
+              ["__proto__", "constructor", "prototype"].includes(k) ||
+              unsafe((v as any)[k], depth + 1),
+          ),
+      )
+    );
+  }
+  for (const c of contracts)
+    (app as any)[c.method](c.path, (q: Request, r: Response) => {
+      if (!c.public) {
+        const submitted =
+            q.get("authorization")?.match(/^Bearer (\S+)$/)?.[1] ?? "",
+          a = crypto.createHash("sha256").update(submitted).digest(),
+          b = crypto.createHash("sha256").update(token).digest();
+        if (!crypto.timingSafeEqual(a, b)) {
+          r.status(401).json({ error: "INVALID_TOKEN" });
+          return;
+        }
+        const origin = q.get("origin");
+        if (
+          origin &&
+          origin !==
+            (q.get("x-forwarded-proto") ?? q.protocol) + "://" + q.get("host")
