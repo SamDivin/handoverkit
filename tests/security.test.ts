@@ -74,3 +74,29 @@ it("invalid body shapes and malformed JSON fail closed without leaking internals
 it("documentation routes reject inherited/traversal keys and never expose the seeded opaque token", async () => {
   const { createService } = await import("../src/server/service.js"),
     fs = await import("node:fs"),
+    crypto = await import("node:crypto");
+  const old = process.env.DATA_DIR,
+    dir = ".cache-doc-guard-" + crypto.randomUUID();
+  process.env.DATA_DIR = dir;
+  let s: Awaited<ReturnType<typeof createService>> | undefined;
+  try {
+    s = await createService();
+    for (const key of ["__proto__", "constructor", "..%2Fapi-token"])
+      expect((await request(s.app).get("/api/documents/" + key)).status).toBe(
+        404,
+      );
+    const schema = await request(s.app).get("/api/openapi.json");
+    expect(schema.status).toBe(200);
+    expect(JSON.stringify(schema.body)).not.toContain(
+      fs.readFileSync(dir + "/api-token", "utf8"),
+    );
+    expect((await request(s.app).get("/api/documents/catalog")).status).toBe(
+      200,
+    );
+  } finally {
+    await s?.dispose();
+    fs.rmSync(dir, { recursive: true, force: true });
+    if (old === undefined) delete process.env.DATA_DIR;
+    else process.env.DATA_DIR = old;
+  }
+});
