@@ -13,3 +13,18 @@ it("generated OpenAPI is parser-valid 3.1 and committed artifacts match the exec
   );
   expect(fs.readFileSync("docs/API_CATALOG.md", "utf8")).toBe(catalog());
 });
+it("every declared reference operation has an executable matching response schema", async () => {
+  const token = "test-only-contract-verification-token",
+    app = referenceApi(token);
+  for (const c of contracts) {
+    const req = (request(app) as any)
+      [c.method](c.path)
+      .set("Authorization", "Bearer " + token);
+    const r = await ("request" in c
+      ? req.send({ title: "Read the architecture decision" })
+      : req);
+    expect(r.status).toBe(c.method === "post" ? 201 : 200);
+    expect(c.response.safeParse(r.body).success).toBe(true);
+  }
+});
+it("idempotent seeding preserves the token and creates exactly one demonstration record", () => {
