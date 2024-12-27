@@ -43,3 +43,19 @@ it("idempotent seeding preserves the token and creates exactly one demonstration
 it("reference writes persist through the injected storage contract with server-derived ownership", async () => {
   const store = {
       items: [] as any[],
+      save: () => {
+        saved++;
+      },
+    },
+    token = "test-only-storage-contract-token";
+  let saved = 0;
+  const app = referenceApi(token, store),
+    r = await request(app)
+      .post("/api/work-items")
+      .set("Authorization", "Bearer " + token)
+      .send({ title: "Verify handover acceptance" });
+  expect(r.status).toBe(201);
+  expect(r.body.owner).toBe("sam");
+  expect(store.items).toHaveLength(1);
+  expect(saved).toBe(1);
+});
