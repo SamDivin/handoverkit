@@ -93,3 +93,35 @@ export function openapi() {
                         "401": {
                           description: "Missing or invalid bearer token",
                         },
+                        "403": { description: "Origin rejected" },
+                      }
+                    : {}),
+                  ...(c.method === "post"
+                    ? {
+                        "400": {
+                          description:
+                            "Strict schema or unsafe object rejected",
+                        },
+                        "413": { description: "JSON body exceeds 8 KiB" },
+                      }
+                    : {}),
+                },
+              },
+            ]),
+        ),
+      ]),
+    ),
+  };
+}
+export function catalog() {
+  return (
+    "# Generated API catalog\n\nGenerated from `src/shared/contracts.ts`; do not edit by hand. The same schemas validate requests and responses at runtime.\n\n| Method | Path | Authentication | Purpose |\n|---|---|---|---|\n" +
+    contracts
+      .map(
+        (c) =>
+          `| ${c.method.toUpperCase()} | \`${c.path}\` | ${c.public ? "Public" : "Opaque development bearer"} | ${c.summary} |`,
+      )
+      .join("\n") +
+    "\n\nDownload [OpenAPI 3.1](openapi.json). Documentation-artifact routes serve static/read-only metadata and are not part of the reference business API contract.\n"
+  );
+}
