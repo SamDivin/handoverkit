@@ -28,3 +28,18 @@ it("every declared reference operation has an executable matching response schem
   }
 });
 it("idempotent seeding preserves the token and creates exactly one demonstration record", () => {
+  const dir = ".cache-seed-" + crypto.randomUUID();
+  try {
+    const a = seed(dir),
+      token = fs.readFileSync(a.tokenFile, "utf8");
+    seed(dir);
+    expect(fs.readFileSync(a.tokenFile, "utf8")).toBe(token);
+    expect(JSON.parse(fs.readFileSync(a.itemsFile, "utf8"))).toHaveLength(1);
+    expect(fs.statSync(a.tokenFile).mode & 0o777).toBe(0o600);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+it("reference writes persist through the injected storage contract with server-derived ownership", async () => {
+  const store = {
+      items: [] as any[],
