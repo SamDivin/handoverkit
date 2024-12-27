@@ -49,3 +49,28 @@ it("nested prototype pollution keys and injected ownership fields are rejected",
           .set("Content-Type", "application/json")
           .send(body)
       ).status,
+    ).toBe(400);
+  expect(({} as any).isAdmin).toBeUndefined();
+});
+it("invalid body shapes and malformed JSON fail closed without leaking internals", async () => {
+  const app = referenceApi(token);
+  expect(
+    (
+      await request(app)
+        .post("/api/work-items")
+        .set(headers)
+        .send({ title: "a" })
+    ).status,
+  ).toBe(400);
+  const r = await request(app)
+    .post("/api/work-items")
+    .set(headers)
+    .set("Content-Type", "application/json")
+    .send("{bad");
+  expect(r.status).toBe(400);
+  expect(r.body).toEqual({ error: "INVALID_REQUEST" });
+});
+
+it("documentation routes reject inherited/traversal keys and never expose the seeded opaque token", async () => {
+  const { createService } = await import("../src/server/service.js"),
+    fs = await import("node:fs"),
