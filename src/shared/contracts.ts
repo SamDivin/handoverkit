@@ -61,3 +61,35 @@ export function openapi() {
         path,
         Object.fromEntries(
           contracts
+            .filter((c) => c.path === path)
+            .map((c) => [
+              c.method,
+              {
+                summary: c.summary,
+                security: c.public ? [] : [{ bearerAuth: [] }],
+                ...("request" in c
+                  ? {
+                      requestBody: {
+                        required: true,
+                        content: {
+                          "application/json": {
+                            schema: z.toJSONSchema(c.request),
+                          },
+                        },
+                      },
+                    }
+                  : {}),
+                responses: {
+                  [c.method === "post" ? "201" : "200"]: {
+                    description: "Successful response",
+                    content: {
+                      "application/json": {
+                        schema: z.toJSONSchema(c.response),
+                      },
+                    },
+                  },
+                  ...(!c.public
+                    ? {
+                        "401": {
+                          description: "Missing or invalid bearer token",
+                        },
