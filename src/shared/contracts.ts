@@ -29,3 +29,35 @@ export const contracts = [
     response: z.object({ items: z.array(workItem) }).strict(),
   },
   {
+    method: "post",
+    path: "/api/work-items",
+    summary: "Create a strictly validated work item",
+    public: false,
+    request: workInput,
+    response: workItem,
+  },
+] as const;
+export function openapi() {
+  return {
+    openapi: "3.1.0",
+    info: {
+      title: "HandoverKit reference API",
+      version: "1.0.0",
+      description:
+        "Executable documentation fixture. Opaque development bearer token; not a production IdP.",
+    },
+    servers: [{ url: "/apps/handoverkit" }],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          description: "Locally generated opaque development token",
+        },
+      },
+    },
+    paths: Object.fromEntries(
+      [...new Set(contracts.map((c) => c.path))].map((path) => [
+        path,
+        Object.fromEntries(
+          contracts
