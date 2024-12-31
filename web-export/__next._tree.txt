@@ -1,0 +1,3 @@
+:HL["/apps/handoverkit/_next/static/css/b6bb6f29020b311d.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"aJ1k8yqsA5heFnRbEdhrb","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
