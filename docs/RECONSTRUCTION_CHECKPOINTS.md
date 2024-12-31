@@ -137,3 +137,4 @@ Generated retrospective labels, not contemporaneous work reports. Intermediate t
 - 133: 2024-12-27T20:31:45+02:00 — generated curriculum checkpoint
 - 134: 2024-12-27T21:05:28+02:00 — generated curriculum checkpoint
 - 135: 2024-12-27T22:06:49+02:00 — generated curriculum checkpoint
+- 136: 2024-12-31T09:14:11+02:00 — generated curriculum checkpoint
