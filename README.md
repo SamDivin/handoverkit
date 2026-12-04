@@ -1,6 +1,6 @@
 # HandoverKit
 
-> **Current repository status:** Public personal repository [SamDivin/handoverkit](https://github.com/SamDivin/handoverkit). [Publication and timeline provenance](docs/PUBLICATION.md). Earlier pending-publication notes below are retained local-handover snapshots, superseded by this record.
+**Repository:** [handoverkit](https://github.com/SamDivin/handoverkit) · **Public** · [Publication & timeline provenance](docs/PUBLICATION.md)
 
 **Leave the system—not a mystery. Executable contracts, measured onboarding and engineering decisions the next person can find.**
 
@@ -69,4 +69,4 @@ The reference application uses an opaque development token and single-process JS
 
 ## Project context
 
-Part of my retrospective Engineering Progression portfolio. The December 2024 position is a curriculum label, not a claim of contemporaneous development. Planned **public** personal repository `SamDivin/handoverkit`; see the [publication record](docs/PUBLICATION.md). CI definitions are supplied, not advertised as remotely successful. No production adoption or license grant is invented.
+Part of my retrospective Engineering Progression portfolio. The December 2024 position is a curriculum label, not a claim of contemporaneous development.  CI definitions are supplied, not advertised as remotely successful. No production adoption or license grant is invented.
